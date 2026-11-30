@@ -2,6 +2,8 @@
 
 **Battery-aware patrol mission planner for surveillance drones.**
 
+![How SentryRoute plans a drone patrol](docs/how_it_works.png)
+
 SentryRoute turns a site into ready-to-fly drone patrol missions. You find the site on a map, click its boundary and the take-off point, enter the drone's flight time and speed, and the app plans routes that circle every building on the site. The patrol is split into as many missions as the battery requires, and each mission is exported as a `.waypoints` file that ArduPilot ground stations (Mission Planner, QGroundControl) can load directly.
 
 It runs in the browser on your own computer. No drone, account or paid service is needed to plan missions.
@@ -22,6 +24,8 @@ Most open drone planning tools are built for mapping: they sweep a field in para
 
 ## How it works
 
+![The three planning stages on the CPUT Bellville campus](docs/planning_steps.png)
+
 1. **Site**: the boundary polygon comes from the clicked points (or from OpenStreetMap when the site is mapped there).
 2. **Buildings**: footprints inside the boundary are downloaded from OpenStreetMap, projected to metres and merged when they are closer than the clearance distance.
 3. **Neighbourhoods**: nearby buildings are grouped so the drone patrols a group in one go instead of crossing the site repeatedly.
@@ -35,9 +39,16 @@ A fixed distance budget assumes the drone always flies at cruise speed. Around b
 
 The network only needs NumPy at run time: the weights are stored in `leg_energy_model.json`.
 
+![Fixed rule against the battery and wind network on CPUT Bellville](docs/battery_wind_split.png)
+
+With the fixed rule at 5 m/s, each mission may be 4.8 km long. With a 10 m/s south-east wind, the network finds that this is too much for the battery and limits each mission to about 3.2 km, so the patrol is flown in 9 missions instead of 7.
+
 ## Results on a real site
 
-Reference runs on the CPUT Bellville campus (95 buildings, one base, 20 min rated flight time):
+Reference runs on the CPUT Bellville campus with one base and a 20 min rated flight time. OpenStreetMap draws the campus as 95 separate building footprints (teaching blocks, covered walkways, residences, guardhouses, greenhouses and so on). Footprints closer than 4 m are merged, which leaves 33 groups for the drone to patrol.
+
+![95 OpenStreetMap footprints merged into 33 patrol groups](docs/buildings_to_groups.png)
+
 
 | Settings | Missions | Total patrol distance |
 |---|---|---|
@@ -63,6 +74,8 @@ On Windows you can also double-click `run_app.bat`. The app opens in your browse
 To try it immediately, click **Load CPUT demo** (or **Run CPUT wind demo**) in the left panel, then **Launch**. The CPUT building data is included in `cache/`, so the demo works offline.
 
 ### Planning your own site
+
+![The SentryRoute interface with its main controls numbered](docs/app_annotated.jpg)
 
 1. In the **Find Coordinates** tab, type the site name and click **Search**.
 2. Choose **Site boundary**, click the corners of the site on the map, then **Validate**.
