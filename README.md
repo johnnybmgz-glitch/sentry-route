@@ -14,9 +14,9 @@ Most open drone planning tools are built for mapping: they sweep a field in para
 
 ## Animated walkthrough
 
-![Animated walkthrough of the SentryRoute planner on the CPUT Bellville campus](docs/how_it_works_animated.gif)
+![Animated walkthrough of the SentryRoute planner on a university campus](docs/how_it_works_animated.gif)
 
-The animation runs the real planner on the bundled CPUT Bellville data, so every building, route and number on screen comes from an actual run: 95 footprints merged into 33 clusters and 27 groups, a 2 880 m budget, 12 missions, then the battery and wind network and its budget search in a 10 m/s wind. A full HD version is in [`docs/how_it_works_animated.mp4`](docs/how_it_works_animated.mp4).
+The animation runs the real planner on the bundled demo campus, so every building, route and number on screen comes from an actual run: 95 footprints merged into 33 clusters and 27 groups, a 2 880 m budget, 12 missions, then the battery and wind network and its budget search in a 10 m/s wind. A full HD version is in [`docs/how_it_works_animated.mp4`](docs/how_it_works_animated.mp4).
 
 It is drawn by [`docs/make_animated_flowchart.py`](docs/make_animated_flowchart.py) with [Manim](https://www.manim.community/). To render it yourself from the repository root:
 
