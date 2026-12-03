@@ -37,7 +37,7 @@ manim -qh docs/make_animated_flowchart.py SentryRouteFlow
 
 ## How it works
 
-![The three planning stages on the CPUT Bellville campus](docs/planning_steps.png)
+![The three planning stages on the demo campus](docs/planning_steps.png)
 
 1. **Site**: the boundary polygon comes from the clicked points (or from OpenStreetMap when the site is mapped there).
 2. **Buildings**: footprints inside the boundary are downloaded from OpenStreetMap, projected to metres and merged when they are closer than the clearance distance.
@@ -52,13 +52,13 @@ A fixed distance budget assumes the drone always flies at cruise speed. Around b
 
 The network only needs NumPy at run time: the weights are stored in `leg_energy_model.json`.
 
-![Fixed rule against the battery and wind network on CPUT Bellville](docs/battery_wind_split.png)
+![Fixed rule against the battery and wind network on the demo campus](docs/battery_wind_split.png)
 
 With the fixed rule at 5 m/s, each mission may be 4.8 km long. With a 10 m/s south-east wind, the network finds that this is too much for the battery and limits each mission to about 3.2 km, so the patrol is flown in 9 missions instead of 7.
 
 ## Results on a real site
 
-Reference runs on the CPUT Bellville campus with one base and a 20 min rated flight time. OpenStreetMap draws the campus as 95 separate building footprints (teaching blocks, covered walkways, residences, guardhouses, greenhouses and so on). Footprints closer than 4 m are merged, which leaves 33 groups for the drone to patrol.
+Reference runs on the demo campus, a university campus, with one base and a 20 min rated flight time. OpenStreetMap draws the campus as 95 separate building footprints (teaching blocks, covered walkways, residences, guardhouses, greenhouses and so on). Footprints closer than 4 m are merged, which leaves 33 groups for the drone to patrol.
 
 ![95 OpenStreetMap footprints merged into 33 patrol groups](docs/buildings_to_groups.png)
 
@@ -69,7 +69,7 @@ Reference runs on the CPUT Bellville campus with one base and a 20 min rated fli
 | 5 m/s cruise, fixed budget | 7 | 25.787 km |
 | 5 m/s cruise, battery and wind mode, 10 m/s wind from the south-east | 9 | 24.514 km |
 
-In strong wind, the neural network mode splits the patrol into more, shorter missions so each flight keeps its battery reserve. The 12 missions of the first run are in [`examples/cput_bellville_20min_3mps`](examples/cput_bellville_20min_3mps).
+In strong wind, the neural network mode splits the patrol into more, shorter missions so each flight keeps its battery reserve. The 12 missions of the first run are in [`examples/demo_campus_20min_3mps`](examples/demo_campus_20min_3mps).
 
 ## Quick start
 
@@ -84,7 +84,7 @@ python -m streamlit run app.py
 
 On Windows you can also double-click `run_app.bat`. The app opens in your browser.
 
-To try it immediately, click **Load CPUT demo** (or **Run CPUT wind demo**) in the left panel, then **Launch**. The CPUT building data is included in `cache/`, so the demo works offline.
+To try it immediately, click **Load demo campus** (or **Run wind demo**) in the left panel, then **Launch**. The demo campus building data is included in `cache/`, so the demo works offline.
 
 ### Planning your own site
 
@@ -106,7 +106,7 @@ To try it immediately, click **Load CPUT demo** (or **Run CPUT wind demo**) in t
 | `energy_budget.py` | Battery and wind neural network and the budget search |
 | `leg_energy_model.json` | Trained network weights |
 | `docs/make_animated_flowchart.py` | Animated flowchart of the planner (Manim) |
-| `cache/` | OpenStreetMap building data for the CPUT demo |
+| `cache/` | OpenStreetMap building data for the demo campus |
 | `examples/` | Reference missions |
 | `run_app.bat` | One-click launcher for Windows |
 
@@ -118,7 +118,7 @@ To try it immediately, click **Load CPUT demo** (or **Run CPUT wind demo**) in t
 
 ## Background
 
-SentryRoute was developed as part of my BEng Tech Honours research project in Electrical Engineering at the Cape Peninsula University of Technology (CPUT), on a semi-autonomous patrol drone system for surveillance. The missions it produces were tested in the ArduPilot SITL simulator.
+SentryRoute was developed as part of my BEng Tech Honours research project in Electrical Engineering at university, on a semi-autonomous patrol drone system for surveillance. The missions it produces were tested in the ArduPilot SITL simulator.
 
 ## Data and credits
 
@@ -128,7 +128,7 @@ SentryRoute was developed as part of my BEng Tech Honours research project in El
 
 ## Author
 
-**Johnny Lukanka**, Electrical Engineering, Cape Peninsula University of Technology
+**Johnny Lukanka**, Electrical Engineering
 
 ## License
 
