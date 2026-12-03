@@ -1,8 +1,8 @@
 """
 Animated flowchart of how SentryRoute plans a drone patrol.
 
-The animation runs the real planner on the bundled CPUT Bellville data, so
-every building, route and number shown on screen comes from an actual run.
+The animation runs the real planner on the bundled demo campus, so every
+building, route and number shown on screen comes from an actual run.
 
 Render from the repository root:
     pip install -r requirements.txt manim
@@ -63,7 +63,7 @@ MAP_BOX = (-1.45, 6.55, 1.95, -2.7)   # left, right, top, bottom
 
 
 def run_planner():
-    """Run the planner on the CPUT demo and keep its intermediate results."""
+    """Run the planner on the bundled demo campus and keep its intermediate results."""
     data = {}
     original = {name: getattr(rp, name) for name in (
         "merge_building_blobs", "build_neighborhoods", "assign_blobs_to_bases", "reduce_to_waypoints")}
@@ -202,7 +202,7 @@ class SentryRouteFlow(Scene):
 
     def build_layout(self):
         title = text("How SentryRoute plans a drone patrol", 34, weight=BOLD).move_to([0, 3.55, 0])
-        subtitle = text("Real run on the CPUT Bellville campus, 20 min battery, 3 m/s cruise speed", 18, GREY)
+        subtitle = text("Real run on a university campus, 20 min battery, 3 m/s cruise speed", 18, GREY)
         subtitle.next_to(title, DOWN, buff=0.14)
 
         steps = [
