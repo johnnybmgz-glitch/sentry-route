@@ -120,16 +120,16 @@ st.set_page_config(page_title="SentryRoute", layout="wide")
 st.title("SentryRoute: drone patrol mission planner")
 st.caption(
     "Works for any site -- university, business, neighborhood -- from the "
-    "coordinates you provide on the left. Use Load CPUT demo to fill in "
-    "the Bellville example."
+    "coordinates you provide on the left. Use Load demo campus to fill in "
+    "the example."
 )
 
 st.session_state.setdefault("boundary_text_input", "")
 st.session_state.setdefault("bases_text_input", "")
 
 
-def load_cput_demo():
-    st.session_state.site_name_input = "CPUT Bellville"
+def load_demo():
+    st.session_state.site_name_input = rpez.SITE_LABEL
     st.session_state.boundary_text_input = rpez.BOUNDARY_TEXT.strip()
     st.session_state.bases_text_input = rpez.BASES_TEXT.strip()
     st.session_state.flight_time_input = float(MAX_FLIGHT_TIME_MIN)
@@ -139,8 +139,8 @@ def load_cput_demo():
     st.session_state.wind_direction_input = "SE"
 
 
-def load_cput_wind_demo():
-    load_cput_demo()
+def load_wind_demo():
+    load_demo()
     st.session_state.flight_time_input = 10.0
     st.session_state.energy_model_input = True
     st.session_state.wind_speed_input = 10.0
@@ -169,9 +169,9 @@ st.session_state.setdefault("search_history", [])  # list of (label, lat, lon), 
 
 with st.sidebar:
     st.header("Site configuration")
-    st.button("Load CPUT demo", on_click=load_cput_demo,
-              help="Fill in the Bellville boundary, base and flight settings.")
-    st.button("Run CPUT wind demo", on_click=load_cput_wind_demo,
+    st.button("Load demo campus", on_click=load_demo,
+              help="Fill in the demo campus boundary, base and flight settings.")
+    st.button("Run wind demo", on_click=load_wind_demo,
               help="Check the return trip for each zone at 10 m/s wind and 10 minutes of flight time.")
 
     site_label = st.text_input(
@@ -455,7 +455,7 @@ def coordinate_picker():
     if do_search and place_query.strip():
         try:
             query = place_query.strip()
-            if query.casefold() in rpez.CPUT_SITE_NAMES:
+            if query.casefold() in rpez.DEMO_SITE_NAMES:
                 found_lat, found_lon = rpez.get_polygon_center(rpez.parse_boundary_points(rpez.BOUNDARY_TEXT))
             else:
                 found_lat, found_lon = ox.geocode(query)
@@ -475,8 +475,8 @@ def coordinate_picker():
         except Exception:
             st.error(
                 f'Could not find "{place_query}". Try the full, official name '
-                "(e.g. \"Cape Peninsula University of Technology\" rather than "
-                '"CPUT"), ideally with a city or country (e.g. "..., Cape Town").'
+                "(e.g. \"Massachusetts Institute of Technology\" rather than "
+                '"MIT"), ideally with a city or country (e.g. "..., Cambridge").'
             )
 
     if st.session_state.search_history:
