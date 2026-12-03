@@ -1,4 +1,4 @@
-# SentryRoute
+MISSING# SentryRoute
 
 **Battery-aware patrol mission planner for surveillance drones.**
 
@@ -11,6 +11,19 @@ It runs in the browser on your own computer. No drone, account or paid service i
 ## Why this project
 
 Most open drone planning tools are built for mapping: they sweep a field in parallel lines to take photos. A security patrol is a different problem. The drone has to follow the outline of buildings, keep a safe distance from walls, come back to its base before the battery runs out, and cover the whole site across several flights. SentryRoute is built for that case.
+
+## Animated walkthrough
+
+![Animated walkthrough of the SentryRoute planner on the CPUT Bellville campus](docs/how_it_works_animated.gif)
+
+The animation runs the real planner on the bundled CPUT Bellville data, so every building, route and number on screen comes from an actual run: 95 footprints merged into 33 clusters and 27 groups, a 2 880 m budget, 12 missions, then the battery and wind network and its budget search in a 10 m/s wind. A full HD version is in [`docs/how_it_works_animated.mp4`](docs/how_it_works_animated.mp4).
+
+It is drawn by [`docs/make_animated_flowchart.py`](docs/make_animated_flowchart.py) with [Manim](https://www.manim.community/). To render it yourself from the repository root:
+
+```bash
+pip install -r requirements.txt manim
+manim -qh docs/make_animated_flowchart.py SentryRouteFlow
+```
 
 ## Features
 
@@ -92,6 +105,7 @@ To try it immediately, click **Load CPUT demo** (or **Run CPUT wind demo**) in t
 | `route_planner.py` | Planning engine: buildings, patrol loops, mission splitting, waypoint export |
 | `energy_budget.py` | Battery and wind neural network and the budget search |
 | `leg_energy_model.json` | Trained network weights |
+| `docs/make_animated_flowchart.py` | Animated flowchart of the planner (Manim) |
 | `cache/` | OpenStreetMap building data for the CPUT demo |
 | `examples/` | Reference missions |
 | `run_app.bat` | One-click launcher for Windows |
