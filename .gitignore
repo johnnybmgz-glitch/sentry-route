@@ -3,3 +3,6 @@ __pycache__/
 output/
 cache/*.json
 .venv/
+
+# Manim render output
+media/
