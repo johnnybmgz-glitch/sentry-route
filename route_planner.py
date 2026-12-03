@@ -98,12 +98,11 @@ def parse_base_points(text):
 # CHANGE ONLY WHEN USING ANOTHER SITE
 # ============================================================
 
-SITE_LABEL = "Cape Peninsula University of Technology"
-CPUT_SITE_NAMES = {"cput", "cput bellville", "cput bellville campus", SITE_LABEL.casefold(),
-                   f"{SITE_LABEL} (Bellville Campus)".casefold()}
-CPUT_BUILDINGS_FILE = Path(__file__).resolve().parent / "cache" / "cput_bellville_buildings.osm.gz"
+SITE_LABEL = "Demo campus"
+DEMO_SITE_NAMES = {"demo", "demo campus", SITE_LABEL.casefold()}
+DEMO_BUILDINGS_FILE = Path(__file__).resolve().parent / "cache" / "demo_campus_buildings.osm.gz"
 # Longitude/latitude limits of the bundled OpenStreetMap extract.
-CPUT_BUILDINGS_AREA = box(18.632, -33.9385, 18.652, -33.9255)
+DEMO_BUILDINGS_AREA = box(18.632, -33.9385, 18.652, -33.9255)
 
 # The reliable, always-works method: paste coordinates straight off a
 # map click, "Latitude:" / "Longitude:" labels and all -- no need to
@@ -1254,12 +1253,12 @@ def generate_missions(site_label, boundary_text, bases_text, output_folder,
         base_points_latlon = [(center_lat, center_lon)]
         log("No base provided -- using the site's centre as the default base.")
 
-    use_cput_buildings = CPUT_BUILDINGS_FILE.is_file() and CPUT_BUILDINGS_AREA.covers(site_polygon)
+    use_demo_buildings = DEMO_BUILDINGS_FILE.is_file() and DEMO_BUILDINGS_AREA.covers(site_polygon)
     try:
-        if use_cput_buildings:
-            log("Loading building footprints from the bundled CPUT Bellville data...")
+        if use_demo_buildings:
+            log("Loading building footprints from the bundled demo campus data...")
             buildings = ox.features.features_from_xml(
-                CPUT_BUILDINGS_FILE, polygon=site_polygon, tags={"building": True},
+                DEMO_BUILDINGS_FILE, polygon=site_polygon, tags={"building": True},
             )
         else:
             log("Fetching building footprints from OpenStreetMap. A new area may take a few minutes...")
@@ -1269,9 +1268,9 @@ def generate_missions(site_label, boundary_text, bases_text, output_folder,
     except Exception as exc:
         log(str(exc).splitlines()[0] if str(exc) else type(exc).__name__)
         error = (
-            "Could not read the CPUT Bellville building data. Make sure the cache folder is present."
-            if use_cput_buildings else
-            "Could not load buildings from OpenStreetMap. Retry in a moment or use the CPUT Bellville demo."
+            "Could not read the demo campus building data. Make sure the cache folder is present."
+            if use_demo_buildings else
+            "Could not load buildings from OpenStreetMap. Retry in a moment or use the demo campus."
         )
         return {**failure, "error": error}
 
